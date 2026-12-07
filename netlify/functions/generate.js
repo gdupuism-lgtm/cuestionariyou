@@ -8,7 +8,9 @@ exports.handler = async function(event) {
     // EMAIL sending via Gmail
     if (body.type === 'email') {
       const transporter = nodemailer.createTransport({
-        service: 'gmail',
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
         auth: {
           user: 'eriorcenter@gmail.com',
           pass: (process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '')

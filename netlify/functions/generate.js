@@ -11,15 +11,23 @@ exports.handler = async function(event) {
         service: 'gmail',
         auth: {
           user: 'eriorcenter@gmail.com',
-          pass: process.env.GMAIL_APP_PASSWORD
+          pass: (process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '')
         }
       });
-      await transporter.sendMail({
-        from: 'ERIORCENTER <eriorcenter@gmail.com>',
-        to: body.to,
-        subject: body.subject,
-        html: body.html
-      });
+      try {
+        await transporter.sendMail({
+          from: 'ERIORCENTER <eriorcenter@gmail.com>',
+          to: body.to,
+          subject: body.subject,
+          html: body.html
+        });
+      } catch (e) {
+        return {
+          statusCode: 500,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: 'Gmail: ' + e.message })
+        };
+      }
       return {
         statusCode: 200,
         headers: { 'Content-Type': 'application/json' },

@@ -9078,11 +9078,11 @@ const AUDIOS = {
   'miPEACE7k3Q9': {
     name: 'INFINITE PEACE',
     theme: 'theme-peace',
-    steps: 5,
+    steps: 6,
     headerLabel: 'ERIORCENTER — INFINITE PEACE',
     introTitle: 'INFINITE <em>PEACE</em>',
     introDesc: 'Gracias por adquirir <strong>Infinite Peace</strong>. Lo único que tienes que hacer es grabar este mini script y enviar tu grabación a eriorcenter@gmail.com',
-    fields: ['name','email','intention'],
+    fields: ['name','email','gender','intention'],
     buildSteps: buildPeaceSteps,
     buildPrompt: buildPeacePrompt,
     systemPrompt: getPeaceSystem,
@@ -9115,15 +9115,25 @@ function buildPeaceSteps(){
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
   </div>
   <div class="step" data-step="3">
-    <div class="step-eyebrow">03 — Intención</div>
+    <div class="step-eyebrow">03 — Tu género</div>
+    <h2 class="step-q">¿Eres <em>hombre</em> o <em>mujer</em>?</h2>
+    <div class="choices">
+      <label class="choice-opt" onclick="pickChoice(this,'gender')"><input type="radio" name="gender" value="mujer"><div class="choice-radio"></div><span class="choice-label">🌸 Mujer</span></label>
+      <label class="choice-opt" onclick="pickChoice(this,'gender')"><input type="radio" name="gender" value="hombre"><div class="choice-radio"></div><span class="choice-label">☀️ Hombre</span></label>
+    </div>
+    <div class="field-err" id="e-gender">Por favor selecciona una opción</div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
+  </div>
+  <div class="step" data-step="4">
+    <div class="step-eyebrow">04 — Intención</div>
     <h2 class="step-q">¿Para qué deseas <em>intencionar</em> este audio?</h2>
     <p class="step-hint">Elige solo un tema, por ejemplo: ganar un millón de dólares mensuales.</p>
     <textarea class="step-input" id="f-intention" placeholder="Quiero..."></textarea>
     <div class="field-err" id="e-intention">Por favor escribe el tema</div>
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
   </div>
-  <div class="step" data-step="4">
-    <div class="step-eyebrow">04 — Grabación</div>
+  <div class="step" data-step="5">
+    <div class="step-eyebrow">05 — Grabación</div>
     <h2 class="step-q">¿Listo/a para recibir tu <em>mini script</em>?</h2>
     <p class="step-hint">Grábalo con tu voz y envía tu grabación a eriorcenter@gmail.com</p>
     <div class="choices">
@@ -9135,13 +9145,18 @@ function buildPeaceSteps(){
 }
 
 function buildPeacePrompt(fd){
-  return `Datos: Nombre: ${fd.name||'_'}, Tema elegido: ${fd.intention||'_'}
+  const gender=fd.gender==='hombre'?'hombre':'mujer';
+  return `Datos: Nombre: ${fd.name||'_'}, Género: ${gender}, Tema elegido: ${fd.intention||'_'}
 
 Genera el script final siguiendo estrictamente las reglas del sistema.`;
 }
 
 function getPeaceSystem(fd){
-  return `Genera un script en español, en primera persona y en masculino. Usa el nombre y el tema que elija la persona.
+  const gender=fd.gender==='hombre'?'hombre':'mujer';
+  const forma=gender==='hombre'?'masculino':'femenino';
+  return `Genera un script en español, en primera persona y en ${forma}. Usa el nombre y el tema que elija la persona.
+
+GÉNERO DE LA PERSONA: ${gender}. Adapta TODAS las palabras que se refieren a ella o a él al género indicado. Si es mujer: "soy una mujer", "alivianada", "relajada", "feliz", "completa", "la mujer que...", "Soy la mujer que...". Si es hombre: "soy un hombre", "alivianado", "relajado", "completo", "el hombre que...", "Soy el hombre que...". Esta adaptación de género es obligatoria y tiene prioridad sobre la redacción literal del texto fijo; el resto de las palabras se mantiene igual.
 
 Nombre: [NOMBRE]
 Tema elegido: [TEMA]

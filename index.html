@@ -8492,6 +8492,36 @@ textarea.step-input:focus { opacity:1; }
 .theme-sunshine .btn-copy:hover { background:#3a2406; color:#ffd60a; }
 .theme-sunshine .btn-dl { border-color:rgba(255,214,10,0.35); color:rgba(255,214,10,0.7); background:transparent; }
 .theme-sunshine .btn-dl:hover { border-color:#fff3b0; color:#fff3b0; }
+/* ═══ INFINITE PEACE (azul y blanco) ═══ */
+.theme-peace { background:linear-gradient(160deg,#06204d 0%,#0f3f85 55%,#2d6fc2 100%) !important; color:#ffffff !important; }
+.theme-peace.form-header { background:#06204d; border-bottom:2px solid rgba(255,255,255,0.35); }
+.theme-peace .form-main { position:relative; z-index:1; }
+.theme-peace .intro-card { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.35); border-radius:14px; box-shadow:0 0 40px rgba(120,190,255,0.25); }
+.theme-peace .intro-card-label, .theme-peace .step-eyebrow { color:#bfe3ff; }
+.theme-peace .intro-card-title { font-family:'Italiana',serif; background:linear-gradient(90deg,#ffffff,#9fd4ff,#ffffff); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:peace-shimmer 6s linear infinite; }
+.theme-peace .intro-card-title em { font-style:italic; }
+@keyframes peace-shimmer { to { background-position:200% center; } }
+.theme-peace .intro-card-desc, .theme-peace .step-hint { color:#ffffff; font-size:14px; line-height:1.9; }
+.theme-peace .step-q { color:#ffffff; font-family:'Italiana',serif; }
+.theme-peace .step-q em { color:#9fd4ff; }
+.theme-peace .step-input { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.4); color:#ffffff; border-radius:10px; }
+.theme-peace .step-input::placeholder { color:rgba(255,255,255,0.6); font-style:italic; }
+.theme-peace .step-input:focus { border-color:#ffffff; box-shadow:0 0 18px rgba(159,212,255,0.6); outline:none; }
+.theme-peace .field-err { color:#bfe3ff; }
+.theme-peace .choice-opt { border-color:rgba(255,255,255,0.35); color:#ffffff; background:rgba(255,255,255,0.06); }
+.theme-peace .choice-opt.selected { border-color:#ffffff; background:rgba(255,255,255,0.2); box-shadow:0 0 18px rgba(159,212,255,0.45); }
+.theme-peace .choice-opt.selected .choice-radio { background:#ffffff; border-color:#ffffff; }
+.theme-peace .btn-next { border:2px solid #ffffff; color:#ffffff; background:transparent; border-radius:999px; }
+.theme-peace .btn-next:hover { background:rgba(255,255,255,0.15); box-shadow:0 0 30px rgba(159,212,255,0.7); }
+.theme-peace .btn-back { color:rgba(255,255,255,0.6); }
+.theme-peace .step.active { animation:glitch-step-in 0.7s cubic-bezier(0.16,1,0.3,1); }
+.theme-peace .result-header { background:#06204d; border-bottom:2px solid rgba(255,255,255,0.35); }
+.theme-peace .script-wrap { border-color:rgba(255,255,255,0.35); background:#0a2a66; }
+.theme-peace .script-head { background:#06204d; }
+.theme-peace .script-content { color:#ffffff !important; background:#0a2a66 !important; line-height:2; }
+.theme-peace .btn-copy { border:1px solid #ffffff; background:#0f3f85; color:#ffffff; }
+.theme-peace .btn-copy:hover { background:#2d6fc2; }
+.theme-peace .btn-dl { border-color:rgba(255,255,255,0.35); color:rgba(255,255,255,0.8); background:transparent; }
 </style>
 </head>
 <body>
@@ -9045,7 +9075,97 @@ const AUDIOS = {
     systemPrompt: getSunshineSystem,
     singleOnly: true,
   },
+  'miPEACE7k3Q9': {
+    name: 'INFINITE PEACE',
+    theme: 'theme-peace',
+    steps: 5,
+    headerLabel: 'ERIORCENTER — INFINITE PEACE',
+    introTitle: 'INFINITE <em>PEACE</em>',
+    introDesc: 'Gracias por adquirir <strong>Infinite Peace</strong>. Lo único que tienes que hacer es grabar este mini script y enviar tu grabación a eriorcenter@gmail.com',
+    fields: ['name','email','intention'],
+    buildSteps: buildPeaceSteps,
+    buildPrompt: buildPeacePrompt,
+    systemPrompt: getPeaceSystem,
+    singleOnly: true,
+  },
 };
+
+function buildPeaceSteps(){
+  document.getElementById('form-main-area').innerHTML=`
+  <div class="step active" data-step="0">
+    <div class="intro-card">
+      <div class="intro-card-label">ERIORCENTER — Audio</div>
+      <div class="intro-card-title">INFINITE <em>PEACE</em></div>
+      <div class="intro-card-desc">Gracias por adquirir <strong>Infinite Peace</strong>. Lo único que tienes que hacer es grabar este mini script y enviar tu grabación a eriorcenter@gmail.com</div>
+    </div>
+    <div class="step-nav"><span></span><button class="btn-next" onclick="nextStep()">Comenzar →</button></div>
+  </div>
+  <div class="step" data-step="1">
+    <div class="step-eyebrow">01 — Nombre</div>
+    <h2 class="step-q">Nombre de la <em>persona</em></h2>
+    <input type="text" class="step-input" id="f-name" placeholder="Nombre..." autocomplete="off">
+    <div class="field-err" id="e-name">Por favor ingresa el nombre</div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
+  </div>
+  <div class="step" data-step="2">
+    <div class="step-eyebrow">02 — Email</div>
+    <h2 class="step-q">¿A qué <em>email</em> enviamos el script?</h2>
+    <input type="email" class="step-input" id="f-email" placeholder="correo@email.com" autocomplete="email">
+    <div class="field-err" id="e-email">Por favor ingresa un email válido</div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
+  </div>
+  <div class="step" data-step="3">
+    <div class="step-eyebrow">03 — Intención</div>
+    <h2 class="step-q">¿Para qué deseas <em>intencionar</em> este audio?</h2>
+    <p class="step-hint">Elige solo un tema, por ejemplo: ganar un millón de dólares mensuales.</p>
+    <textarea class="step-input" id="f-intention" placeholder="Quiero..."></textarea>
+    <div class="field-err" id="e-intention">Por favor escribe el tema</div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
+  </div>
+  <div class="step" data-step="4">
+    <div class="step-eyebrow">04 — Grabación</div>
+    <h2 class="step-q">¿Listo/a para recibir tu <em>mini script</em>?</h2>
+    <p class="step-hint">Grábalo con tu voz y envía tu grabación a eriorcenter@gmail.com</p>
+    <div class="choices">
+      <label class="choice-opt selected" onclick="pickChoice(this,'record')"><input type="radio" name="record" value="self" checked><div class="choice-radio"></div><span class="choice-label">✦ Sí, estoy listo/a para recibir mi mini script</span></label>
+    </div>
+    <div class="field-err" id="e-record">Por favor selecciona una opción</div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="showWarning()">Generar mi script</button></div>
+  </div>`;
+}
+
+function buildPeacePrompt(fd){
+  return `Datos: Nombre: ${fd.name||'_'}, Tema elegido: ${fd.intention||'_'}
+
+Genera el script final siguiendo estrictamente las reglas del sistema.`;
+}
+
+function getPeaceSystem(fd){
+  return `Genera un script en español, en primera persona y en masculino. Usa el nombre y el tema que elija la persona.
+
+Nombre: [NOMBRE]
+Tema elegido: [TEMA]
+
+1. PARTE FIJA
+
+Incluye siempre el siguiente texto completo, sin cambiar ni quitar palabras. Solo sustituye el espacio en blanco por el nombre de la persona:
+
+Yo, _______, soy un hombre que se siente tan profundamente seguro dentro de sí mismo que puede disfrutar la vida tal como llega. Mi sistema nervioso conoce el camino hacia la tranquilidad. Mi mente es clara y flexible. Mi sabiduría se expresa naturalmente en mis acciones. Mi corazón vive ligero. Mis preferencias me inspiran y mi desapego me libera. Disfruto estar presente porque mi vida sucede aquí. Soy extraordinariamente alivianado, relajado, feliz, consciente y profundamente completo. Me encanta mi existencia.
+
+Mi sistema nervioso se siente tan seguro, mi sabiduría está tan integrada y mi relación con el presente es tan maravillosa que puedo disfrutar profundamente la vida, con todas sus sorpresas, sin necesitar que las cosas sucedan exactamente como espero.
+
+Soy el hombre que ha dejado de posponer su felicidad. El hombre que vive con el corazón ligero, la mente clara, el cuerpo relajado y una conciencia profundamente tranquila. Soy el hombre que se siente en casa en el presente. Y estar aquí, disfrutando mi existencia, es una de las experiencias más maravillosas de mi vida.
+
+2. PARTE VARIABLE
+
+Después de la parte fija, agrega un último párrafo con esta estructura:
+
+Yo, [NOMBRE], veo tan fácil [OBJETIVO EN INFINITIVO]. Con toda mi seguridad interior, mi paz y mi claridad logro [RESULTADO CONCRETO]. Me encanta ser la versión más tranquila de mí mismo.
+
+Adapta solo el objetivo y el resultado al tema elegido. Si la persona menciona una cifra o un detalle específico, consérvalo. Después de «logro», usa «que» cuando la frase lo necesite.
+
+Entrega únicamente el script final con el nombre y el tema integrados, sin títulos, instrucciones ni ejemplos.`;
+}
 
 // ═══════════════════════════════════
 // APP STATE
@@ -9953,7 +10073,7 @@ function splitScript(text) {
   if(idx>0){s1=text.substring(0,idx).trim();s2=text.substring(idx).trim();}
   else{const p=text.split('---');s1=p[0]?p[0].trim():text;s2=p[1]?p[1].trim():'';}
 
-  const singleOnly=['theme-identity','theme-amor','theme-booster','theme-hombre','theme-vitamind','theme-abundance','theme-moneytech','theme-satori','theme-mesmerizing','theme-fitwave','theme-select','theme-wonderland','theme-lucky','theme-amorpropio2','theme-eclat','theme-attraction','theme-mastermind','theme-onceonce','theme-kids','theme-eriorldove','theme-mentalglow','theme-whiterabbit','theme-mindmovie','theme-iconaura','theme-keepcool','theme-godgoddess','theme-unlimited','theme-simulation','theme-apm4','theme-seduction','theme-imagine','theme-limitless','theme-glitch','theme-sunshine'];
+  const singleOnly=['theme-identity','theme-amor','theme-booster','theme-hombre','theme-vitamind','theme-abundance','theme-moneytech','theme-satori','theme-mesmerizing','theme-fitwave','theme-select','theme-wonderland','theme-lucky','theme-amorpropio2','theme-eclat','theme-attraction','theme-mastermind','theme-onceonce','theme-kids','theme-eriorldove','theme-mentalglow','theme-whiterabbit','theme-mindmovie','theme-iconaura','theme-keepcool','theme-godgoddess','theme-unlimited','theme-simulation','theme-apm4','theme-seduction','theme-imagine','theme-limitless','theme-glitch','theme-sunshine','theme-peace'];
   const onlyMini=currentAudio&&singleOnly.includes(currentAudio.theme);
   const wrap1=document.querySelectorAll('.script-wrap')[0];
   if(onlyMini){
@@ -10002,7 +10122,7 @@ function dlScript(){
 async function sendEmails(){
   const audioName=currentAudio?currentAudio.name:'Audio';
   // For singleOnly audios, send only the mini script (s2) not the full script with both parts
-  const singleOnlyMail=['theme-identity','theme-amor','theme-booster','theme-hombre','theme-vitamind','theme-abundance','theme-moneytech','theme-satori','theme-mesmerizing','theme-fitwave','theme-select','theme-wonderland','theme-lucky','theme-amorpropio2','theme-eclat','theme-attraction','theme-mastermind','theme-onceonce','theme-kids','theme-eriorldove','theme-mentalglow','theme-whiterabbit','theme-mindmovie','theme-iconaura','theme-keepcool','theme-glitch','theme-sunshine'];
+  const singleOnlyMail=['theme-identity','theme-amor','theme-booster','theme-hombre','theme-vitamind','theme-abundance','theme-moneytech','theme-satori','theme-mesmerizing','theme-fitwave','theme-select','theme-wonderland','theme-lucky','theme-amorpropio2','theme-eclat','theme-attraction','theme-mastermind','theme-onceonce','theme-kids','theme-eriorldove','theme-mentalglow','theme-whiterabbit','theme-mindmovie','theme-iconaura','theme-keepcool','theme-glitch','theme-sunshine','theme-peace'];
   const isMailSingle = currentAudio && singleOnlyMail.includes(currentAudio.theme);
   const emailScript = isMailSingle ? (document.getElementById('sc2')?document.getElementById('sc2').textContent:fullScript) : fullScript;
   const clientHtml=`<div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;background:#faf6f0;padding:40px;">

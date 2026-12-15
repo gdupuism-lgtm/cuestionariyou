@@ -8522,6 +8522,33 @@ textarea.step-input:focus { opacity:1; }
 .theme-peace .btn-copy { border:1px solid #ffffff; background:#0f3f85; color:#ffffff; }
 .theme-peace .btn-copy:hover { background:#2d6fc2; }
 .theme-peace .btn-dl { border-color:rgba(255,255,255,0.35); color:rgba(255,255,255,0.8); background:transparent; }
+
+/* ═══ SUNSHINE 2.0 — glitter dorado, diamantes y retícula tecnológica ═══ */
+#page-form.theme-sunshine {
+  background-image:
+    linear-gradient(rgba(255,214,10,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,214,10,0.07) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,243,176,0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,214,10,0.85) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.9) 0 0.7px, transparent 1.2px);
+  background-size: 48px 48px, 48px 48px, 73px 89px, 131px 97px, 41px 53px;
+  background-position: 0 0, 0 0, 0 0, 37px 41px, 19px 7px;
+  animation: sun-glitter 9s linear infinite;
+}
+.theme-sunshine .intro-card { box-shadow:0 0 30px rgba(255,214,10,0.35), inset 0 0 0 1px rgba(255,243,176,0.35); }
+.theme-sunshine .intro-card-title {
+  background:linear-gradient(90deg,#8a6400,#ffd60a,#fff7c2,#ffd60a,#8a6400);
+  background-size:200% auto;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  animation:sun-gold-shine 4s linear infinite;
+}
+.theme-sunshine .step-q em { text-shadow:0 0 12px rgba(255,214,10,0.6); }
+@keyframes sun-glitter {
+  from { background-position:0 0, 0 0, 0 0, 37px 41px, 19px 7px; }
+  to   { background-position:0 0, 0 0, 73px 89px, 168px 138px, 60px 60px; }
+}
+@keyframes sun-gold-shine { to { background-position:200% center; } }
 </style>
 </head>
 <body>
@@ -9063,11 +9090,11 @@ const AUDIOS = {
     systemPrompt: getGlitchSystem,
   },
   'miSUN7kR2pW9xQ': {
-    name: 'SUNSHINE',
+    name: 'SUNSHINE 2.0',
     theme: 'theme-sunshine',
     steps: 6,
-    headerLabel: 'ERIORCENTER — SUNSHINE ☀️',
-    introTitle: 'SUN<em>SHINE</em>',
+    headerLabel: 'ERIORCENTER — SUNSHINE 2.0 ☀️',
+    introTitle: 'SUN<em>SHINE</em> 2.0',
     introDesc: 'Bienvenid@ a <strong>SUNSHINE</strong>. Una experiencia de luz, alegría y plenitud para que tu versión más radiante despierte ☀️💛',
     fields: ['name','email','gender','sunintention'],
     buildSteps: buildSunshineSteps,
@@ -10158,6 +10185,7 @@ async function sendEmails(){
     </div>
     <p style="font-size:12px;color:#999;font-weight:300;line-height:1.8;text-align:center;">📩 Una vez que envíes tus grabaciones, vuelve a llenar el formulario. 🐇💛</p>
     ${currentAudio && currentAudio.theme==='theme-booster' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor solo graba este mini script en tus notas de voz y envíalo a eriorcenter@gmail.com.</p>' : ''}
+    ${currentAudio && currentAudio.theme==='theme-sunshine' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor solo graba este mini script en tu nota de voz con tu voz más radiante y mándala a eriorcenter@gmail.com</p>' : ''}
     <div style="text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid #e8e8e8;">
       <p style="font-size:11px;color:#8a8a82;letter-spacing:3px;margin:0;">Con cariño, El equipo ☁️🌸💎</p>
       <p style="font-size:10px;color:#b09880;letter-spacing:3px;text-transform:uppercase;margin:8px 0 0;">ERIORCENTER</p>
@@ -16360,8 +16388,8 @@ function buildSunshineSteps(){
   <div class="step active" data-step="0">
     <div class="intro-card">
       <div class="intro-card-label">ERIORCENTER — Audio</div>
-      <div class="intro-card-title">SUN<em>SHINE</em></div>
-      <div class="intro-card-desc">Bienvenid@ a <strong>SUNSHINE</strong>. Una experiencia de luz, alegría y plenitud para que tu versión más radiante despierte ☀️💛</div>
+      <div class="intro-card-title">SUN<em>SHINE</em> 2.0</div>
+      <div class="intro-card-desc">Bienvenid@ a <strong>SUNSHINE</strong>. Una experiencia de luz, alegría y plenitud para que tu versión más radiante despierte ☀️💛<br><br>Por favor solo graba este mini script en tu nota de voz con tu voz más radiante y mándala a eriorcenter@gmail.com</div>
     </div>
     <div class="step-eyebrow">Antes de comenzar</div>
     <h2 class="step-q">¿En qué idioma deseas tu <em>script</em>?</h2>
@@ -16395,7 +16423,7 @@ function buildSunshineSteps(){
   <div class="step" data-step="4">
     <div class="step-eyebrow">04 — Tu intención</div>
     <h2 class="step-q">¿Para qué quieres <em>intencionar</em> este audio?</h2>
-    <p class="step-hint">¿Qué quieres manifestar, cambiar o mejorar? Escríbelo en una sola frase ☀️</p>
+    <p class="step-hint">Recuerda que es importante que elijas solo un tema. Se programará para lo que tú elijas ☀️</p>
     <textarea class="step-input" id="f-sunintention" placeholder="Quiero..."></textarea>
     <div class="field-err" id="e-sunintention">Por favor escribe tu intención</div>
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
@@ -16413,73 +16441,59 @@ function buildSunshineSteps(){
 }
 
 function buildSunshinePrompt(fd){
-  const name=fd.name||'_';
   const gender=fd.gender==='hombre'?'hombre':'mujer';
-  const desire=fd.sunintention||'';
-  const idioma=fd.lang==='en'?'inglés':'español';
-  return `Datos: Nombre: ${name}, Género: ${gender}, Deseo: ${desire}, Idioma de salida: ${idioma}
+  return `Nombre: ${fd.name||'_'}
+Género: ${gender}
+Intención original: ${fd.sunintention||''}
 
-Genera el miniscript completo y personalizado siguiendo estrictamente las reglas del sistema. Entrega únicamente el resultado final: primero el miniscript original completo adaptado al nombre y género, y después exactamente cuatro afirmaciones personalizadas según el deseo. Sin títulos, sin números, sin explicaciones.`;
+Personaliza el script siguiendo estrictamente las reglas del sistema. Devuelve únicamente el script listo para grabar.`;
 }
 
 function getSunshineSystem(fd){
-  const base = `Actúa como un experto en redacción de afirmaciones de identidad, visualización positiva y guiones de audio personalizados para el Audio SUNSHINE de ERIORCENTER.
+  return `Personaliza este script en español para grabarlo en voz alta. Usa estos tres datos:
 
-Tu tarea es crear un miniscript que transmita gratitud, felicidad de existir, amor por el cuerpo, vitalidad, bienestar y una identidad personal deseada.
+Nombre: [nombre]
+Género: [hombre o mujer]
+Intención original: [pega aquí la intención con la que se hizo el script]
 
-El miniscript debe tener obligatoriamente dos partes:
-1. MINISCRIPT ORIGINAL FIJO: siempre debe aparecer completo al principio, personalizado únicamente con el nombre y género de la persona.
-2. CUATRO AFIRMACIONES PERSONALIZADAS: deben aparecer inmediatamente al final y expresar el deseo de la persona como una identidad que ya posee.
+El script tiene dos partes. Todo lo que va desde «Yo _____, siempre estoy en gozo» hasta «el lado bueno en todo» es texto fijo. Cópialo tal cual: conserva las palabras, el orden, la puntuación y los párrafos. No corrijas ortografía ni mejores la redacción. Solo sustituye el primer espacio por el nombre y ajusta las palabras que se refieren directamente a quien habla:
+- Hombre: lleno, enamorado, descansado, activo, conectado, positivo.
+- Mujer: llena, enamorada, descansada, activa, conectada, positiva.
+- Conserva «una persona que está profundamente enamorada de existir» en ambos casos. Ahí «enamorada» concuerda con «persona». Tampoco cambies palabras como «fuerte», «flexible», «presente» o «radiante».
 
-REGLA 1. MINISCRIPT ORIGINAL OBLIGATORIO
-Siempre comienza con el siguiente texto completo. Está estrictamente prohibido resumirlo, eliminar frases, modificar su estructura, cambiar el orden de los párrafos o sustituir expresiones. Las únicas modificaciones permitidas son insertar el nombre y adaptar las concordancias gramaticales al género correspondiente.
+Personaliza únicamente los cuatro renglones finales, desde «Hoy es un día muy divertido para…». No copies la intención tal como llegó en los cuatro espacios. Tradúcela en algo que la persona pueda hacer, disfrutar o reconocer en sí misma. Mantén el tono de gozo, juego y entusiasmo, en primera persona y en presente:
+1. Después de «Hoy es un día muy divertido para», usa un verbo en infinitivo y pon algo concreto que la persona disfrute hacer en relación con su intención.
+2. En «Con gozo, con entusiasmo me convierto en la mejor…», describe la identidad o habilidad que encarna esa intención. Usa «el mejor» o «la mejor» si el sustantivo lo pide. Si usas «la mejor versión de mí», conserva «la» en ambos géneros y explica qué distingue a esa versión.
+3. En «¿Por qué será que es tan fácil y divertido para mí…?», convierte la intención en una pregunta que suene natural al decirla. Explora un aspecto distinto del primer renglón.
+4. En «Yo [nombre], …», cierra con una afirmación de identidad que ya se vive en presente. No uses «quiero», «voy a» ni «algún día».
 
-TEXTO ORIGINAL:
+No inventes detalles ni mezcles otras intenciones. Antes de responder, comprueba que el bloque fijo solo cambió en el nombre y las concordancias permitidas, y que el cierre no repite la misma idea cuatro veces. Devuelve únicamente el script listo para grabar, sin título, notas, arrobas ni espacios en blanco por completar. Si falta algún dato, pídelo antes de generar.
 
-Qué felicidad ser yo, [NOMBRE].
+Script base
 
-Gracias, gracias por esta vida y por este cuerpo que me lleva, me sostiene y me deja sentir.
+Yo _____, siempre estoy en gozo. ¡Me encanta existir!
+¡Qué felicidad ser yo!.
 
-Gracias porque soy una persona que está profundamente enamorada de existir. Mi cuerpo es un regalo, mi corazón es una fuente de alegría, y cada día es una oportunidad preciosa.
+Gracias, gracias por esta vida y por este cuerpo. Gracias porque existo. Gracias por todo lo que tengo.
 
-Qué placer sentirme fuerte, flexible, descansada, activa y conectada con mi bienestar. Qué alegría tener tanta curiosidad, tanto juego y tanto entusiasmo.
+Gracias porque soy una persona que está profundamente enamorada de existir. Mi cuerpo es un regalo, mi corazón es una fuente de alegría, y cada día es una oportunidad increíble para divertirme.
 
-Ya soy esa persona. Ya lo siento. Entre más escucho mi audio más se activa este estado en mí. Mi vitalidad es el placer de estar aquí, completamente presente, completamente viva y maravillosamente feliz de ser yo.
+Qué placer ser tan tan radiante, sentirme fuerte, flexible, llen@ de energía y vitalidad. Qué alegría tener tanta curiosidad, tanto juego, tanto entusiasmo y tanta creatividad.
 
-Yo [NOMBRE], soy una persona que disfruta profundamente vivir dentro de su cuerpo. Me encanta sentirme fuerte, flexible, descansada, activa y conectada con mi bienestar.
+Ya soy esa persona. Ya lo siento. Entre más escucho mi audio más se activa este estado en mí. Mi vitalidad es el placer de estar aquí, completamente presente, completamente enamorad@ de mi vida.
 
-Yo soy una mujer cuya personalidad está llena de curiosidad, entusiasmo, juego y alegría. Me encanta expresar toda la vida que siento dentro de mí.
+Yo soy una persona que disfruta profundamente vivir dentro de su cuerpo. Me encanta sentirme fuerte, flexible, descansado, activo y conectado con mi bienestar.
 
-Yo soy una persona que encuentra tanto placer en existir que puede experimentar la actividad y el descanso, la emoción y la serenidad, la grandeza y la sencillez como expresiones maravillosas de estar viva.
+Con este audio me transformo en la persona más radiante, con más energia y con más vitalidad de toda la existencia.
 
-Soy la persona que está profundamente enamorada de existir. La que siente su cuerpo como un regalo, su imaginación como un universo, su corazón como una fuente de alegría y cada nuevo día como una oportunidad preciosa de experimentar la vida. Mi vitalidad es el placer de estar aquí, completamente presente, completamente viva y maravillosamente feliz de ser yo.
+Me encanta vivir con entusiasmo todas las posibilidades de mi existencia. Todo el tiempo me río, todo el tiempo sonrío. Disfruto todo lo que hago, soy muy positivo, siempre veo el amor en todo y el lado bueno en todo.
 
-REGLA 2. ADAPTACIÓN AL GÉNERO
-Si la persona es mujer, conserva las expresiones femeninas.
-Si la persona es hombre, adapta: Descansada → Descansado. Activa → Activo. Conectada → Conectado. Viva → Vivo. «Yo soy una mujer» → «Yo soy un hombre».
-Respeta siempre las concordancias gramaticales. Conserva «la persona que» y «la que siente su cuerpo», porque ambas se refieren a «persona». No realices ninguna otra modificación al miniscript original.
+Hoy es un día muy divertido para ___________,
+Con gozo, con entusiasmo me convierto en la mejor ________,
 
-REGLA 3. INTERPRETACIÓN DEL DESEO
-Identifica el deseo que expresa la persona y conviértelo en una identidad positiva, clara, natural y específica. No te limites a repetir literalmente el deseo. Ejemplos: «Quiero ser más delgada» → Persona delgada por naturaleza. «Quiero tener más dinero» → Persona abundante, próspera y con mucho dinero. «Quiero tener más confianza» → Persona segura de sí misma. «Quiero ser más inteligente» → Persona naturalmente inteligente, brillante y con gran facilidad para aprender.
+¿Por qué será que es tan fácil y divertido para mí ________?
 
-REGLA 4. CUATRO AFIRMACIONES FINALES OBLIGATORIAS
-Al terminar el miniscript original, agrega exactamente cuatro afirmaciones con este patrón:
-Afirmación 1: Ya soy la persona que es [IDENTIDAD DESEADA] por naturaleza.
-Afirmación 2: Ya soy la persona que piensa, siente y actúa como [IDENTIDAD DESEADA].
-Afirmación 3: Siempre he sido una persona [IDENTIDAD DESEADA].
-Afirmación 4: Con este audio me transformo en la persona [IDENTIDAD DESEADA].
-Puedes hacer pequeños ajustes gramaticales para que suenen naturales, poderosas y fluidas, sin cambiar el inicio ni la intención de cada una. Las cuatro deben referirse al mismo deseo.
-
-REGLA 5. ESTILO DE LAS AFIRMACIONES
-Todas en primera persona, en presente, ya integradas. Positivas, directas y específicas. Sin negaciones, dudas, condiciones ni carencias. Evita «Quiero ser...», «Algún día seré...», «Estoy intentando...», «Espero conseguir...», «Voy a convertirme...».
-
-REGLA 7. FORMATO DE ENTREGA
-Devuelve exclusivamente: PRIMERO el miniscript original completo, sin omitir ningún párrafo, adaptado al nombre y género; DESPUÉS exactamente cuatro afirmaciones. Sin títulos, sin números, sin explicaciones, sin introducciones, sin despedidas, sin emojis ni encabezados. Separa los párrafos con una línea en blanco.
-
-Antes de entregar verifica: el miniscript original está completo y en orden exacto; las expresiones están adaptadas al género; el nombre aparece en los dos lugares correspondientes; las cuatro afirmaciones se relacionan con el deseo y respetan su estructura.`;
-  return fd.lang==='en'
-    ? base + '\n\nEntrega el resultado final en inglés, manteniendo exactamente la misma estructura, orden y número de párrafos.'
-    : base;
+Yo ________, ______________________`;
 }
 
 const GLITCH_PROMPT_ES = `PROMPT MAESTRO — GENERADOR DE SCRIPTS PERSONALIZADOS DE ABUNDANCIA Y DINERO

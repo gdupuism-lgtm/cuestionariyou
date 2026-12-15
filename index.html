@@ -8549,6 +8549,38 @@ textarea.step-input:focus { opacity:1; }
   to   { background-position:0 0, 0 0, 73px 89px, 168px 138px, 60px 60px; }
 }
 @keyframes sun-gold-shine { to { background-position:200% center; } }
+
+/* ═══ SUNSHINE 2.0 — tema según género ═══ */
+#page-form.theme-sunshine.sun-hombre, #page-result.theme-sunshine.sun-hombre {
+  background:radial-gradient(ellipse at 50% 0%, #2a2a30 0%, #070708 65%) !important;
+  color:#f2f2f5 !important;
+}
+#page-form.theme-sunshine.sun-hombre {
+  background-image:
+    linear-gradient(rgba(212,175,55,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,0.07) 1px, transparent 1px),
+    radial-gradient(circle, rgba(232,232,238,0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(212,175,55,0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.9) 0 0.7px, transparent 1.2px);
+  background-size:48px 48px, 48px 48px, 73px 89px, 131px 97px, 41px 53px;
+}
+#page-form.theme-sunshine.sun-mujer, #page-result.theme-sunshine.sun-mujer {
+  background:radial-gradient(ellipse at 50% 0%, #ff9ccf 0%, #c2387f 55%, #5a1238 100%) !important;
+  color:#ffffff !important;
+}
+#page-form.theme-sunshine.sun-mujer {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,209,230,0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,79,163,0.9) 0 0.8px, transparent 1.4px);
+  background-size:48px 48px, 48px 48px, 73px 89px, 131px 97px, 41px 53px;
+}
+.sun-mujer .step-q, .sun-mujer .step-hint, .sun-mujer .intro-card-desc, .sun-mujer .step-eyebrow, .sun-mujer .intro-card-label { color:#ffffff !important; }
+.sun-mujer .intro-card-title { background:linear-gradient(90deg,#ffffff,#ffd1e6,#ff4fa3,#ffd1e6,#ffffff); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sun-mujer .step-input, .sun-hombre .step-input { color:#ffffff; }
+.sun-hombre .intro-card-title { background:linear-gradient(90deg,#8a6a1c,#d4af37,#fff3c4,#d4af37,#8a6a1c); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; }
 </style>
 </head>
 <body>
@@ -16414,8 +16446,8 @@ function buildSunshineSteps(){
     <div class="step-eyebrow">03 — Tu género</div>
     <h2 class="step-q">¿Eres <em>hombre</em> o <em>mujer</em>?</h2>
     <div class="choices">
-      <label class="choice-opt" onclick="pickChoice(this,'gender')"><input type="radio" name="gender" value="mujer"><div class="choice-radio"></div><span class="choice-label">🌸 Mujer</span></label>
-      <label class="choice-opt" onclick="pickChoice(this,'gender')"><input type="radio" name="gender" value="hombre"><div class="choice-radio"></div><span class="choice-label">☀️ Hombre</span></label>
+      <label class="choice-opt" onclick="pickChoice(this,'gender');sunSetGender(this)"><input type="radio" name="gender" value="mujer"><div class="choice-radio"></div><span class="choice-label">🌸 Mujer</span></label>
+      <label class="choice-opt" onclick="pickChoice(this,'gender');sunSetGender(this)"><input type="radio" name="gender" value="hombre"><div class="choice-radio"></div><span class="choice-label">☀️ Hombre</span></label>
     </div>
     <div class="field-err" id="e-gender">Por favor selecciona una opción</div>
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
@@ -16438,6 +16470,16 @@ function buildSunshineSteps(){
     <div class="field-err" id="e-record">Por favor selecciona una opción</div>
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="showWarning()">Generar mi script ☀️</button></div>
   </div>`;
+}
+
+function sunSetGender(el){
+  const g=el.querySelector('input').value;
+  ['page-form','page-result'].forEach(id=>{
+    const e=document.getElementById(id);
+    if(!e) return;
+    e.classList.remove('sun-hombre','sun-mujer');
+    e.classList.add(g==='hombre'?'sun-hombre':'sun-mujer');
+  });
 }
 
 function buildSunshinePrompt(fd){

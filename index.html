@@ -8804,11 +8804,11 @@ const AUDIOS = {
   'select': {
     name: 'SELECT',
     theme: 'theme-select',
-    steps: 4,
+    steps: 5,
     headerLabel: 'ERIORCENTER — SELECT ✨',
     introTitle: '<em>SELECT</em>',
     introDesc: 'Este audio ha sido creado especialmente para ayudarte a que <strong>todos tus comandos se vean materializados día a día en tu realidad</strong>. Te lleva al estado de autoría, donde tú solo eliges y lo verás en tu realidad ✨',
-    fields: ['name','email','desires','record'],
+    fields: ['name','email','gender','desires','record'],
     buildSteps: buildSelectSteps,
     buildPrompt: buildSelectPrompt,
     systemPrompt: getSelectSystem,
@@ -10224,6 +10224,7 @@ async function sendEmails(){
     ${currentAudio && currentAudio.theme==='theme-booster' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor solo graba este mini script en tus notas de voz y envíalo a eriorcenter@gmail.com.</p>' : ''}
     ${currentAudio && currentAudio.theme==='theme-sunshine' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor solo graba este mini script en tu nota de voz con tu voz más radiante y mándala a eriorcenter@gmail.com</p>' : ''}
     ${currentAudio && currentAudio.theme==='theme-vitamind' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor manda esta grabación de tu mini script a eriorcenter@gmail.com</p>' : ''}
+    ${currentAudio && currentAudio.theme==='theme-select' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor manda esta grabación de tu mini script a eriorcenter@gmail.com</p>' : ''}
     <div style="text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid #e8e8e8;">
       <p style="font-size:11px;color:#8a8a82;letter-spacing:3px;margin:0;">Con cariño, El equipo ☁️🌸💎</p>
       <p style="font-size:10px;color:#b09880;letter-spacing:3px;text-transform:uppercase;margin:8px 0 0;">ERIORCENTER</p>
@@ -12393,7 +12394,7 @@ function buildSelectSteps(){
     <div class="intro-card">
       <div class="intro-card-label">ERIORCENTER — Audio</div>
       <div class="intro-card-title"><em>SELECT</em> ✨</div>
-      <div class="intro-card-desc">Este audio ha sido creado especialmente para ayudarte a que <strong>todos tus comandos se vean materializados día a día en tu realidad</strong>. Te lleva al estado de autoría, donde tú solo eliges y lo verás en tu realidad ✨</div>
+      <div class="intro-card-desc">Este audio ha sido creado especialmente para ayudarte a que <strong>todos tus comandos se vean materializados día a día en tu realidad</strong>. Te lleva al estado de autoría, donde tú solo eliges y lo verás en tu realidad ✨<br><br>Por favor manda esta grabación de tu mini script a eriorcenter@gmail.com</div>
     </div>
     <div class="step-eyebrow">Antes de comenzar</div>
     <h2 class="step-q">¿En qué idioma deseas tu <em>script</em>?</h2>
@@ -12417,15 +12418,25 @@ function buildSelectSteps(){
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
   </div>
   <div class="step" data-step="3">
-    <div class="step-eyebrow">03 — Tus 5 deseos</div>
+    <div class="step-eyebrow">03 — Tu género</div>
+    <h2 class="step-q">¿Eres <em>hombre</em> o <em>mujer</em>?</h2>
+    <div class="choices">
+      <label class="choice-opt" onclick="pickChoice(this,'gender')"><input type="radio" name="gender" value="mujer"><div class="choice-radio"></div><span class="choice-label">🌸 Mujer</span></label>
+      <label class="choice-opt" onclick="pickChoice(this,'gender')"><input type="radio" name="gender" value="hombre"><div class="choice-radio"></div><span class="choice-label">☀️ Hombre</span></label>
+    </div>
+    <div class="field-err" id="e-gender">Por favor selecciona una opción</div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
+  </div>
+  <div class="step" data-step="4">
+    <div class="step-eyebrow">04 — Tus 5 preferencias</div>
     <h2 class="step-q">Vamos a comandar que <em>5 de tus preferencias</em> se activen todos los días ¿cuáles serían?</h2>
     <p class="step-hint">Deben ser solo 5. Ejemplos: cada día verme más joven, ganar más de 10,000 pesos a la semana, tener más salud cada día. Deben ser 5 y escritas de manera muy sencilla.</p>
     <textarea class="step-input" id="f-desires" placeholder="1. Quiero...&#10;2. Quiero...&#10;3. Quiero...&#10;4. Quiero...&#10;5. Quiero..." style="height:160px;"></textarea>
     <div class="field-err" id="e-desires">Por favor escribe al menos un deseo</div>
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
   </div>
-  <div class="step" data-step="4">
-    <div class="step-eyebrow">04 — Grabación</div>
+  <div class="step" data-step="5">
+    <div class="step-eyebrow">05 — Grabación</div>
     <h2 class="step-q">¿List@ para recibir tu <em>mini script</em>?</h2>
     <p class="step-hint">Recuerda — siempre funciona más con tu voz. Cuando recibas tu script, grábalo y envíalo a eriorcenter@gmail.com 🎙️</p>
     <div class="choices">
@@ -12440,73 +12451,84 @@ function buildSelectSteps(){
 // PROMPTS — SELECT
 // ═══════════════════════════════════
 function getSelectSystem(fd){
-  return fd.lang==='es'
-    ?`Eres el editor de scripts SELECT de ERIORCENTER. El script lleva al estado de neutralidad y autoría. Todo en positivo y presente. Estructura fija: inicio en neutralidad → por cada deseo: pregunta "¿Por qué será que ya...?" + afirmación "✨ Ya..." → bloque de anulación del reflejo → renderización → cierre exacto. Sin explicar el "cómo". Devuelve SOLO el script final.`
-    :`You are ERIORCENTER's SELECT script editor. The script leads to neutrality and authorship state. Everything positive and present tense. Fixed structure: neutrality opening → for each desire: question "Why is it that already...?" + affirmation "✨ Already..." → reflection cancellation block → rendering → exact closing. Return ONLY the final script.`;
+  return `Recibirás los siguientes datos:
+
+Nombre: [NOMBRE]
+Género: [FEMENINO O MASCULINO]
+
+Preferencia 1: [PREFERENCIA]
+Preferencia 2: [PREFERENCIA]
+Preferencia 3: [PREFERENCIA]
+Preferencia 4: [PREFERENCIA]
+Preferencia 5: [PREFERENCIA]
+
+Tu tarea es generar un script personalizado utilizando EXACTAMENTE el texto base de abajo.
+
+REGLAS OBLIGATORIAS:
+1. Conserva íntegramente el inicio y el cierre del script. No cambies, agregues, elimines ni reformules ninguna de sus palabras.
+2. Coloca el nombre de la persona en el espacio correspondiente.
+3. Personaliza exclusivamente las cinco líneas que comienzan con ACTIVO PREFERENCIA, respetando el orden de las preferencias recibidas.
+4. Después de «ACTIVO PREFERENCIA de», redacta la preferencia en infinitivo. Después, crea una pregunta que exprese esa misma preferencia como una realidad presente, comenzando siempre con «¿por qué será que…?».
+5. La pregunta debe corresponder exactamente a su preferencia. No cambies cantidades, personas, objetivos, monedas, plazos ni detalles específicos.
+6. Adapta las palabras al género de la persona. Por ejemplo, bonita/bonito, segura/seguro, exitosa/exitoso. No modifiques las palabras que ya son neutras ni el género de los sustantivos que no se refieran a la persona.
+7. No agregues preferencias, preguntas, explicaciones ni afirmaciones diferentes de las cinco proporcionadas.
+8. Entrega exclusivamente el script completo, sin títulos, emojis, arrobas ni comentarios adicionales.
+
+EJEMPLOS DE PERSONALIZACIÓN:
+
+Preferencia: Ser cada día más bonita.
+Resultado: ACTIVO PREFERENCIA de ser cada día más bonita en mi realidad ¿por qué será que cada día soy más bonita?
+
+Preferencia: Ganar más de 20 mil pesos todos los días.
+Resultado: ACTIVO PREFERENCIA de ganar más de 20 mil pesos todos los días ¿por qué será que cada día gano más de 20 mil pesos?
+
+SCRIPT BASE:
+
+Yo _____, vivo en neutralidad. Muy fácilmente manifiesto todas mis preferencias, todos los días. La vida es fácil para mí.
+No sabes ¡qué fácil! El Universo refleja por completo mis preferencias sin que yo haga nada. Es como si el Universo supiera exactamente que es lo que quiero y me lo pone en frente.
+
+Mis preferencias son muy claras:
+
+ACTIVO PREFERENCIA de [PREFERENCIA 1] ¿por qué será que [PREGUNTA CORRESPONDIENTE 1]?
+
+ACTIVO PREFERENCIA de [PREFERENCIA 2] ¿por qué será que [PREGUNTA CORRESPONDIENTE 2]?
+
+ACTIVO PREFERENCIA de [PREFERENCIA 3] ¿por qué será que [PREGUNTA CORRESPONDIENTE 3]?
+
+ACTIVO PREFERENCIA de [PREFERENCIA 4] ¿por qué será que [PREGUNTA CORRESPONDIENTE 4]?
+
+ACTIVO PREFERENCIA de [PREFERENCIA 5] ¿por qué será que [PREGUNTA CORRESPONDIENTE 5]?
+
+Mis preferencias no se mueven, solo se cumplen cada día sin excepción.
+Esta realidad solo me refleja mis preferencias.
+Se materializa esta línea de tiempo.
+Yo elijo la identidad completa.
+
+Yo elijo esta línea de tiempo.
+
+Yo anclo esta identidad..
+
+Todo es fácil.
+
+Todo fluye.
+
+Todo está hecho.
+
+Y así es.
+¡Gracias porque se manifiestan todas mis preferencias!`;
 }
 
 function buildSelectPrompt(fd){
   const name=fd.name||'_';
-  const desires=fd.desires||'';
-  if(fd.lang==='es'){
-    return `Datos: Nombre: ${name}, 5 deseos: "${desires}"
+  const gender=fd.gender==='hombre'?'masculino':'femenino';
+  const prefs=(fd.desires||'').split('\n').map(l=>l.replace(/^\s*(\d+[\.\)]|[-•*])\s*/,'').trim()).filter(Boolean).slice(0,5);
+  while(prefs.length<5) prefs.push('_');
+  return `Nombre: ${name}
+Género: ${gender}
 
-Genera el MINI SCRIPT SELECT de ERIORCENTER siguiendo EXACTAMENTE esta estructura. Usa los deseos del cliente para personalizar cada bloque.
+`+prefs.map((p,i)=>`Preferencia ${i+1}: ${p}`).join('\n')+`
 
-💛☁️ TU MINI SCRIPT ☁️💛
-✯ Segunda grabación 🂱🐇
-
-¡Hola! 💖✨
-Gracias infinitas por tu confianza. 🌸
-Este mini script es un tema adicional creado para potenciar aún más tu grabación principal.
-Además del audio del PDF que ya enviaste,
-¿podrías enviarnos también la grabación de este script específico? 🎧🌙
-
-Yo ${name}, vivo en neutralidad. Muy fácilmente manifiesto todas mis preferencias, todos los días. La vida es fácil para mí.
-
-[PARA CADA DESEO de los 5 que escribió el cliente, genera este bloque — adapta la pregunta y la afirmación al deseo específico:]
-¿Por qué será que ya [deseo en presente, específico y positivo]?
-✨ Ya [afirmación corta y directa que confirma ese deseo como realidad].
-
-[Repite el bloque anterior para cada uno de los 5 deseos]
-
-Anulo el reflejo.
-Esta realidad ya no me espejea carencia ni limitación.
-Solo responde a mis preferencias: [lista los 5 deseos en 1-2 palabras cada uno, separados por comas].
-
-Yo no manifiesto, yo no espero, yo no hago nada.
-El universo responde a mis preferencias.
-Y mis preferencias ya están cumplidas.
-
-Se rendea esto ahora.
-Yo elijo esta línea de tiempo.
-Yo anclo este estado.
-Colapso la realidad limitada y se rendea la de [resume los deseos en una frase positiva].
-
-Todo es fácil.
-Todo fluye.
-Todo está hecho.
-Y así es. ✨
-
-📩 IMPORTANTE:
-Una vez que envíes tus dos grabaciones, por favor vuelve a llenar el formulario 💫
-(Es indispensable para poder enviarte tu audio final; si no lo llenas nuevamente, tu audio no podrá llegar).
-
-Existe un solo formulario por audio,
-es el mismo que recibiste en el primer correo. 🐇💛
-
-Si decides no grabar este audio después de recibir el script, simplemente vuelve a llenar el formulario seleccionando la opción "grabar por mí".
-
-Estamos muy felices de acompañarte en este proceso de magia y transformación. 🌷🌈
-Tu voz crea universos, y nosotros estamos aquí para amplificar su poder. ⚡💖
-
-Con cariño,
-El equipo ☁️🌸💎
-
-RECUERDA: Devuelve SOLO el script final. Sin explicaciones ni comentarios.`;
-  } else {
-    return `Name: ${name}, 5 desires: "${desires}". Generate SELECT MINI SCRIPT in English following exact same structure. Neutrality opening → for each desire: "Why is it that already...?" + "✨ Already..." → cancellation block → rendering → exact closing. Return ONLY the final script.`;
-  }
+Genera el script completo siguiendo estrictamente las reglas del sistema. Entrega únicamente el script completo.`;
 }
 
 // ═══════════════════════════════════

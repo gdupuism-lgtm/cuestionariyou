@@ -10223,6 +10223,7 @@ async function sendEmails(){
     <p style="font-size:12px;color:#999;font-weight:300;line-height:1.8;text-align:center;">📩 Una vez que envíes tus grabaciones, vuelve a llenar el formulario. 🐇💛</p>
     ${currentAudio && currentAudio.theme==='theme-booster' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor solo graba este mini script en tus notas de voz y envíalo a eriorcenter@gmail.com.</p>' : ''}
     ${currentAudio && currentAudio.theme==='theme-sunshine' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor solo graba este mini script en tu nota de voz con tu voz más radiante y mándala a eriorcenter@gmail.com</p>' : ''}
+    ${currentAudio && currentAudio.theme==='theme-vitamind' ? '<p style="font-size:13px;color:#1a1a1a;font-weight:400;line-height:1.8;text-align:center;margin:16px 0 0;">Por favor manda esta grabación de tu mini script a eriorcenter@gmail.com</p>' : ''}
     <div style="text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid #e8e8e8;">
       <p style="font-size:11px;color:#8a8a82;letter-spacing:3px;margin:0;">Con cariño, El equipo ☁️🌸💎</p>
       <p style="font-size:10px;color:#b09880;letter-spacing:3px;text-transform:uppercase;margin:8px 0 0;">ERIORCENTER</p>
@@ -11480,7 +11481,7 @@ function buildVitamindSteps(){
     <div class="intro-card">
       <div class="intro-card-label">ERIORCENTER — Audio</div>
       <div class="intro-card-title"><em>VITAMIND</em> 💊</div>
-      <div class="intro-card-desc">Muchas gracias por adquirir nuestro programa <strong>VITAMIND</strong>. Esta fórmula está diseñada para elevar tus defensas y sistema inmunológico y producir endorfinas para que te sientas feliz y tranquilo. <strong>No olvides anotar tus intenciones</strong> — nosotros no las guardamos 💊✨</div>
+      <div class="intro-card-desc">Muchas gracias por adquirir nuestro programa <strong>VITAMIND</strong>. Esta fórmula está diseñada para elevar tus defensas y sistema inmunológico y producir endorfinas para que te sientas feliz y tranquilo. <strong>No olvides anotar tus intenciones</strong> — nosotros no las guardamos 💊✨<br><br>Por favor manda esta grabación de tu mini script a eriorcenter@gmail.com</div>
     </div>
     <div class="step-eyebrow">Antes de comenzar</div>
     <h2 class="step-q">¿En qué idioma deseas tu <em>script</em>?</h2>
@@ -11513,11 +11514,11 @@ function buildVitamindSteps(){
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
   </div>
   <div class="step" data-step="4">
-    <div class="step-eyebrow">04 — Tu padecimiento</div>
-    <h2 class="step-q">¿Para qué <em>padecimiento</em> quieres el audio?</h2>
-    <p class="step-hint">En una frase, sé específico. Por ejemplo: "Virus en ojo izquierdo. Principio de asma", "Ansiedad y estrés crónico", "Dolor de rodilla derecha" 💊</p>
-    <textarea class="step-input" id="f-condition" placeholder="Mi padecimiento es..."></textarea>
-    <div class="field-err" id="e-condition">Por favor describe tu padecimiento</div>
+    <div class="step-eyebrow">04 — Tu intención</div>
+    <h2 class="step-q">¿Para qué quieres <em>intencionar</em> tu VITAMIND?</h2>
+    <p class="step-hint">Por favor dinos para qué quieres intencionar tu VITAMIND, solo un tema preciso y conciso por favor. Ejemplo: quiero mejorar mi vista.</p>
+    <textarea class="step-input" id="f-condition" placeholder="Quiero..."></textarea>
+    <div class="field-err" id="e-condition">Por favor escribe el tema</div>
     <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Anterior</button><button class="btn-next" onclick="nextStep()">Continuar →</button></div>
   </div>
   <div class="step" data-step="5">
@@ -11546,109 +11547,62 @@ function buildVitamindSteps(){
 // PROMPTS — VITAMIND
 // ═══════════════════════════════════
 function getVitamindSystem(fd){
-  return fd.lang==='es'
-    ?`Eres el editor de scripts VITAMIND de ERIORCENTER. El script NO combate enfermedades — regula, calma y reordena desde la percepción. Tono: amoroso, suave, hipnótico, ligero pero profundo. Sin urgencia, sin lucha, sin lenguaje médico, sin reforzar identidad de enfermedad. Todo en positivo y presente. Frases cortas. Sensación de "todo está bien ahora".
+  return `Tu tarea es personalizar el siguiente texto de afirmaciones y visualización para VITAMIND.
 
-⚠️ REGLA CRÍTICA — PROHIBICIÓN DE PALABRAS DEL PADECIMIENTO:
-Si el cliente menciona un padecimiento, síntoma o condición específica (ej: "permeable", "inflamado", "ansiedad", "insomnio", "dolor", "crónico", "tumor", "alergia", "asma", "depresión", "interrumpido", etc.), esas palabras NUNCA pueden aparecer en el mini script bajo ningún contexto, ni siquiera "como bienestar". Está PROHIBIDO escribir frases como "intestino permeable al bienestar" o "permeabilidad justa" o "ansiedad sana" o "dolor sereno" porque la palabra refuerza la condición. 
+Recibirás tres datos:
+- Nombre: [NOMBRE]
+- Género: [FEMENINO O MASCULINO]
+- Padecimiento o condición: [PADECIMIENTO]
 
-En su lugar SIEMPRE usa el estado opuesto saludable:
-• "permeable / inflamado" → "íntegro", "fuerte", "sellado", "protegido"
-• "ansiedad" → "calma", "serenidad", "tranquilidad"
-• "insomnio / sueño interrumpido" → "descanso profundo", "sueño continuo y reparador"
-• "dolor" → "comodidad", "alivio", "ligereza"
-• "tumor / inflamación" → "armonía celular", "equilibrio del cuerpo"
-• Cualquier diagnóstico médico → describe la zona en bienestar total sin usar la etiqueta
+REGLAS OBLIGATORIAS:
+1. Utiliza exclusivamente el script base que aparece abajo. No generes un script nuevo.
+2. Conserva absolutamente todas las frases, palabras, repeticiones, preguntas, párrafos y su orden.
+3. Sustituye el primer espacio en blanco por el nombre de la persona.
+4. Adapta únicamente las palabras que hagan referencia al género de la persona. Por ejemplo: ligera/ligero, segura/seguro, sana/sano, protegida/protegido, digna/digno, recuperada/recuperado, llena/lleno.
+5. No modifiques el género de los sustantivos que no se refieren a la persona. Por ejemplo, «mis células sanas» permanece igual en femenino y masculino.
+6. En la segunda parte, sustituye los tres espacios en blanco por el padecimiento indicado. No agregues síntomas, diagnósticos ni condiciones que la persona no haya mencionado.
+7. Conserva el texto como afirmaciones personales y visualización aspiracional, no como diagnóstico, tratamiento médico ni garantía de curación.
+8. No añadas saludos, explicaciones, títulos, emojis, introducciones ni despedidas al script.
+9. Antes de entregar el resultado, compara el texto con el original y comprueba que no hayas eliminado ninguna frase ni alterado el contenido fuera de las sustituciones indicadas.
+10. Entrega únicamente el script completo, listo para grabar.
 
-Antes de escribir cada frase, pregúntate: ¿esta palabra describe la enfermedad o describe la salud? Si describe la enfermedad, NO la uses, ni siquiera positivamente.
+SCRIPT BASE:
 
-Devuelve SOLO el script final.`
-    :`You are ERIORCENTER's VITAMIND script editor. The script does NOT fight illness — it regulates, calms and reorders from perception. Tone: loving, soft, hypnotic, light but deep. No urgency, no struggle, no medical language, no reinforcing illness identity. Everything positive and present tense. Short sentences. Feeling of "everything is fine now".
+Yo _____, merezco vivir, disfruto vivir, me permito ser feliz.
+Mi cuerpo ya libero todos los traumas, toda la energía acumulada y ahora me siento ligera, en equilibrio y en armonía. Mis células funcionan perfectamente.
+Me siento segura, libre, sana y protegida. Entre más escucho este audio más sanas están todas mis células.
+Cada célula de mi cuerpo coopera para que yo este sana.
+Tengo mucha energía y mucha vitalidad.
 
-⚠️ CRITICAL RULE — PROHIBITION OF CONDITION WORDS:
-If the client mentions a condition, symptom or specific issue, those words can NEVER appear in the mini script under any context, not even "as wellness". It is FORBIDDEN to write phrases like "permeable intestine to wellness" or "fair permeability" because the word reinforces the condition.
-
-Instead ALWAYS use the opposite healthy state:
-• "permeable / inflamed" → "intact", "strong", "sealed", "protected"
-• "anxiety" → "calm", "serenity", "tranquility"
-• "insomnia / interrupted sleep" → "deep rest", "continuous restorative sleep"
-• "pain" → "comfort", "relief", "lightness"
-• "tumor / inflammation" → "cellular harmony", "body balance"
-• Any medical diagnosis → describe the area in total wellness without using the label
-
-Before writing each phrase, ask yourself: does this word describe illness or health? If it describes illness, DO NOT use it, not even positively.
-
-Return ONLY the final script.`;
-}
-
-function buildVitamindPrompt(fd){
-  const name=fd.name||'_';
-  const condition=fd.condition||'';
-  const gender=fd.gender||'mujer';
-  const pronoun=gender==='hombre'?'o':'a';
-  if(fd.lang==='es'){
-    return `Datos: Nombre: ${name}, Padecimiento: ${condition}, Género: ${gender}
-
-Genera el MINI SCRIPT VITAMIND de ERIORCENTER siguiendo EXACTAMENTE esta estructura. Adapta SOLO las secciones marcadas con [PERSONALIZAR]. El resto queda idéntico.
-
-💛☁️ TU MINI SCRIPT ☁️💛
-✯ Segunda grabación 🂱🐇
-
-¡Hola! 💖✨
-Gracias infinitas por tu confianza. 🌸
-Este mini script es un tema adicional creado para potenciar aún más tu grabación principal.
-Además del audio del PDF que ya enviaste,
-¿podrías enviarnos también la grabación de este script específico? 🎧🌙
-
-Yo ${name}, merezco vivir, disfruto vivir, me permito ser feliz.
-
-Una luz suave envuelve mi cuerpo con equilibrio y armonía.
-
-[PERSONALIZAR: 6-9 líneas en presente, frases cortas, tono suave y amoroso. Describe la zona/sistema afectado por "${condition}" en bienestar total. Sin mencionar la enfermedad directamente. Sin lenguaje médico. Sensación de alivio, comodidad, funcionamiento natural. Ejemplo para "virus en ojo": "Mi ojo izquierdo se siente tranquilo, cómodo y en paz. La superficie se siente limpia, hidratada y clara. La visión se vuelve estable, nítida y relajada. Cada célula ocular coopera con inteligencia natural."]
-
+Suelto el control y confío en el proceso.
+Mi mente descansa en la paz y la seguridad.
+Soy fuerte, soy capaz, soy digna de bienestar.
 Mi cuerpo se organiza en bienestar.
 Todo encuentra su equilibrio.
 Todo coopera conmigo.
 
-Respiro…
-y la calma se expande.
-Respiro…
-y la energía fluye libre.
-
 Me siento presente en mi cuerpo.
-Me siento segur${pronoun} en mí.
-Mi bienestar se vuelve mi estado natural.
 
-Confío en la inteligencia que habita en mí.
-Confío en mi capacidad natural de equilibrio y vitalidad.
+Amo mucho mi cuerpo y entre más le doy amor, más sano.
+Confío mucho en mí y en mi capacidad de sanar.
 
-Esta es mi vitamina diaria:
-[PERSONALIZAR: 3 palabras o frases cortas de bienestar específico para "${condition}". Ej: "claridad, ligereza y armonía interna"]
+Hoy comando que mi cuerpo sana de _________, está en perfecto estado ¿por quesera que ya sane ________?
+Estoy completamente recuperada, llena de energía, vitalidad y bienestar. No tengo nada de miedo.
 
-Y se integra ahora,
-con suavidad,
-con magia,
-y con profundo amor. ✨
+Confío mucho en mí y en mi proceso de sanación. Cuido mi cuerpo con amor y recibo todo el apoyo que necesito.
 
-📩 IMPORTANTE:
-Una vez que envíes tus dos grabaciones, por favor vuelve a llenar el formulario 💫
-(Es indispensable para poder enviarte tu audio final; si no lo llenas nuevamente, tu audio no podrá llegar).
+Sano por completo de _________. Me imagino disfrutando plenamente mi vida, sintiéndome libre, fuerte y saludable.
 
-Existe un solo formulario por audio,
-es el mismo que recibiste en el primer correo. 🐇💛
+Me permito la libertad de estar sana.`;
+}
 
-Si decides no grabar este audio después de recibir el script, simplemente vuelve a llenar el formulario seleccionando la opción "grabar por mí".
+function buildVitamindPrompt(fd){
+  const gender=fd.gender==='hombre'?'masculino':'femenino';
+  return `Nombre: ${fd.name||'_'}
+Género: ${gender}
+Padecimiento o condición: ${fd.condition||''}
 
-Estamos muy felices de acompañarte en este proceso de magia y transformación. 🌷🌈
-Tu voz crea universos, y nosotros estamos aquí para amplificar su poder. ⚡💖
-
-Con cariño,
-El equipo ☁️🌸💎
-
-RECUERDA: Devuelve SOLO el script final. Sin explicaciones ni comentarios.`;
-  } else {
-    return `Name: ${name}, Condition: ${condition}, Gender: ${gender}. Generate VITAMIND MINI SCRIPT in English following the exact same structure. Soft, loving, hypnotic tone. No medical language, no illness identity. Everything positive present tense. Return ONLY the final script.`;
-  }
+Genera el script completo siguiendo estrictamente las reglas del sistema. Devuelve únicamente el script listo para grabar.`;
 }
 
 // ═══════════════════════════════════
